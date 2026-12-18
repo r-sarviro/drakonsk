@@ -14,12 +14,13 @@ python3 -m http.server 4173
 
 ## GitHub Pages
 
-1. Создайте публичный репозиторий (например `drakonsk-site` или `drakonsk-legal`).
-2. Залейте содержимое этой папки в ветку `main`.
-3. Settings → Pages → Source: **Deploy from a branch** → `main` / root `/`.
-4. Проверьте в инкогнито, что `…/privacy/` открывается без логина.
+Деплой через GitHub Actions (`.github/workflows/deploy-pages.yml`): push в `main` или ручной `workflow_dispatch` выкладывает статику на Pages.
+
+Settings → Pages → Source: **GitHub Actions**.
 
 Боевой URL: [https://r-sarviro.github.io/drakonsk/](https://r-sarviro.github.io/drakonsk/)
+
+После деплоя проверьте в инкогнито, что `…/privacy/` открывается без логина.
 
 | Страница | URL |
 | -------- | --- |
