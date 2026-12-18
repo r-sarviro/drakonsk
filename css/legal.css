@@ -1,0 +1,31 @@
+.px-doc-main {
+  flex: 1 0 auto;
+}
+
+.px-doc__title {
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.px-doc__meta {
+  margin: 8px 0 0;
+  color: var(--c-ink-muted);
+  font-size: var(--fs-small);
+}
+
+.px-doc__block {
+  margin-top: var(--s-6);
+}
+
+.px-doc__block-title {
+  margin: 0 0 var(--s-2);
+}
+
+.px-doc__text {
+  margin: 0 0 12px;
+  color: var(--c-ink-muted);
+}
+
+.px-doc__text:last-child {
+  margin-bottom: 0;
+}

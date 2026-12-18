@@ -1,0 +1,103 @@
+/*
+  Токены сайта DRAKONSK.
+  День по умолчанию; ночь — data-theme="night" на <html>.
+*/
+
+:root,
+[data-theme='day'] {
+  color-scheme: light;
+
+  --c-bg: #fdf1e3;
+  --c-surface: #fffaf3;
+  --c-sunk: #f6e4d0;
+
+  --c-ink: #43365c;
+  --c-ink-muted: #6a5c80;
+  --c-ink-strong: #2b2340;
+
+  --c-line: #4b3f66;
+  --c-line-control: #4b3f66;
+  --c-line-soft: #e6d2bc;
+  --c-shadow: #ebd5bf;
+
+  --c-accent: #4fb09b;
+  --c-accent-deep: #2f8279;
+  --c-accent-ink: #236a62;
+  --c-highlight: #ffdf87;
+
+  --c-fire: #f0764a;
+  --c-focus: #4b3f66;
+}
+
+[data-theme='night'] {
+  color-scheme: dark;
+
+  --c-bg: #25223f;
+  --c-surface: #322d55;
+  --c-sunk: #1f1c36;
+
+  --c-ink: #f7eddd;
+  --c-ink-muted: #b9aed6;
+  --c-ink-strong: #2b2340;
+
+  --c-line: #14112a;
+  --c-line-control: #a99edb;
+  --c-line-soft: #47416f;
+  --c-shadow: #1a1731;
+
+  --c-accent: #6fd3ba;
+  --c-accent-deep: #3e9c8b;
+  --c-accent-ink: #6fd3ba;
+  --c-highlight: #ffe9a6;
+
+  --c-fire: #ff9166;
+  --c-focus: #a99edb;
+}
+
+:root {
+  --font-display: 'Handjet', 'Rubik', system-ui, sans-serif;
+  --font-text: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-sign: clamp(3.5rem, 15vw, 9rem);
+  --fs-h2: clamp(1.75rem, 3vw, 2.25rem);
+  --fs-h3: 1.5rem;
+  --fs-label: 1.125rem;
+  --fs-label-sm: 1rem;
+  --fs-body: 1.0625rem;
+  --fs-small: 0.875rem;
+
+  --px: 3px;
+  --px-sm: 2px;
+  --key: 4px;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  --page-max: 1240px;
+  --page-gutter: clamp(16px, 4vw, 48px);
+  --page-inline: max(
+    var(--page-gutter),
+    calc((100% - var(--page-max)) / 2 + var(--page-gutter))
+  );
+
+  --t-press: 80ms;
+  --t-fast: 160ms;
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --step-1: var(--ease-soft);
+  --step-2: var(--ease-soft);
+
+  --z-sticky: 10;
+}
+
+:root,
+[data-theme] {
+  --focus-ring: drop-shadow(var(--px-sm) 0 0 var(--c-focus))
+    drop-shadow(calc(-1 * var(--px-sm)) 0 0 var(--c-focus))
+    drop-shadow(0 var(--px-sm) 0 var(--c-focus))
+    drop-shadow(0 calc(-1 * var(--px-sm)) 0 var(--c-focus));
+}

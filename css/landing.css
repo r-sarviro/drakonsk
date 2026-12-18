@@ -1,0 +1,17 @@
+.px-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-bg);
+  color: var(--c-ink);
+}
+
+.px-page__content {
+  flex: 1 0 auto;
+}
+
+.px-page__rule {
+  flex-shrink: 0;
+  height: var(--px);
+  background: var(--c-line);
+}

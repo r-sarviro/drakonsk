@@ -1,0 +1,96 @@
+@import './fonts.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-synthesis: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, summary, label, [role='button'], [role='tab']) {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--c-bg);
+  color: var(--c-ink);
+  font: 400 var(--fs-body) / 1.55 var(--font-text);
+  caret-color: var(--c-accent-ink);
+  scrollbar-color: var(--c-line-control) var(--c-sunk);
+}
+
+::selection {
+  background: var(--c-highlight);
+  color: var(--c-ink-strong);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--px-sm) solid var(--c-focus);
+  outline-offset: calc(var(--px) + var(--px-sm));
+}
+
+.px-wrap {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-inline: var(--page-gutter);
+}
+
+.px-section {
+  padding-block: var(--s-6);
+}
+
+.px-h2 {
+  margin: 0;
+  font: 800 var(--fs-h2) / 1.1 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.px-h3 {
+  margin: 0;
+  font: 800 var(--fs-h3) / 1.15 var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .px-section {
+    padding-block: var(--s-7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
