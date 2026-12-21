@@ -1,72 +1,90 @@
-# DRAKONSK — лендинг и Privacy
+# DRAKONSK — landing
 
-Статический сайт для GitHub Pages: короткий лендинг игры **DRAKONSK** и Privacy Policy (RU / EN).
+**Language:** [EN](README.md) · [RU](README.ru.md)
 
-## Локальный просмотр
+DRAKONSK landing and privacy page (HTML/CSS/JS): RU/EN, day/night theme; GitHub Pages.
 
-Нужен любой статический сервер (модули ES не открываются через `file://`):
+**Live:** https://r-sarviro.github.io/drakonsk/
+
+Hosted on GitHub Pages via GitHub Actions on push to `main`. No build step.
+
+## Features
+
+- Pixel landing with hero, store buttons, and animated canvas
+- Privacy Policy page for iOS / Android store listings
+- RU / EN (`navigator.language`, then `localStorage`; RU / EN toggle)
+- Day / night theme (persisted in `localStorage`)
+- SEO: canonical, Open Graph, Twitter cards, JSON-LD, `robots.txt`, `sitemap.xml`
+
+## Stack
+
+- HTML / CSS / JS (static site, no bundler)
+
+## Requirements
+
+- Any static file server (or Python 3)
+
+## Quick start
 
 ```bash
-python3 -m http.server 4173
+python3 -m http.server 8080
 ```
 
-Откройте http://localhost:4173/
+Open http://localhost:8080/ (ES modules do not load from `file://`).
+
+- Landing: `/` or `index.html`
+- Privacy: `/privacy/`
 
 ## GitHub Pages
 
-Деплой через GitHub Actions (`.github/workflows/deploy-pages.yml`): push в `main` или ручной `workflow_dispatch` выкладывает статику на Pages.
+Deploy runs on push to `main` or `workflow_dispatch` (`.github/workflows/deploy-pages.yml`).
 
 Settings → Pages → Source: **GitHub Actions**.
 
-Боевой URL: [https://r-sarviro.github.io/drakonsk/](https://r-sarviro.github.io/drakonsk/)
-
-После деплоя проверьте в инкогнито, что `…/privacy/` открывается без логина.
-
-| Страница | URL |
-| -------- | --- |
-| Лендинг | `https://r-sarviro.github.io/drakonsk/` |
+| Page | URL |
+| --- | --- |
+| Landing | `https://r-sarviro.github.io/drakonsk/` |
 | Privacy | `https://r-sarviro.github.io/drakonsk/privacy/` |
 
-SEO: `robots.txt`, `sitemap.xml`, canonical / Open Graph / Twitter Card в HTML, превью [`assets/og/og-cover.png`](assets/og/og-cover.png). При смене домена обновите `baseUrl` в [`js/site-config.js`](js/site-config.js), а также абсолютные URL в HTML, `robots.txt` и `sitemap.xml`.
-
-Для сторов:
+Store URLs:
 
 - **Privacy URL** → `…/privacy/`
-- **Support URL** (Apple) → главная `…/` (email — на странице Privacy)
-- **Terms / EULA** (Apple) → стандартный EULA Apple, отдельная страница не нужна
+- **Support URL** (Apple) → `…/` (email is on the Privacy page)
+- **Terms / EULA** (Apple) → Apple standard EULA; no extra page
 
-## Плейсхолдеры перед продом
+If the domain changes, update `baseUrl` in [`js/site-config.js`](js/site-config.js) and the absolute URLs in HTML, `robots.txt`, and `sitemap.xml`.
 
-Отредактируйте [`js/site-config.js`](js/site-config.js):
+## Site config
 
-| Поле | Назначение |
-| ---- | ---------- |
-| `baseUrl` | Публичный origin без `/` на конце (canonical / OG) |
-| `contactEmail` | Email поддержки / privacy |
-| `developerName` | Имя издателя |
-| `effectiveDate` | Дата обновления Privacy |
-| `appStoreUrl` | Ссылка App Store (сейчас заглушка) |
-| `playStoreUrl` | Ссылка Google Play (сейчас заглушка) |
+Edit [`js/site-config.js`](js/site-config.js):
 
-После смены политики обновите `effectiveDate`.
+| Field | Purpose |
+| --- | --- |
+| `baseUrl` | Public origin without a trailing `/` (canonical / OG) |
+| `contactEmail` | Support / privacy email |
+| `developerName` | Publisher name |
+| `effectiveDate` | Privacy last-updated date |
+| `appStoreUrl` | App Store link |
+| `playStoreUrl` | Google Play link |
 
-## Структура
+After a policy change, update `effectiveDate`.
+
+## Project structure
 
 ```text
-index.html           # hero + SEO meta + JSON-LD
+index.html           # landing + SEO meta + JSON-LD
 privacy/index.html
 robots.txt
 sitemap.xml
-css/
-js/                  # i18n, тема, chrome, hero canvas
-assets/fonts/
+css/                 # tokens, base, chrome, hero, landing, legal
+js/                  # i18n, theme, chrome, hero canvas
+assets/fonts/        # Handjet, Rubik (OFL)
 assets/mascot/       # app-icon.svg
 assets/og/           # og-cover.png
 ```
 
-## Язык и тема
+Fonts: see [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).
 
-- Язык: `navigator.language`, затем `localStorage` (`drakonsk-locale`), кнопка RU / EN.
-- Тема: day / night (`drakonsk-theme`), кнопка с иконкой луны / солнца.
+## License
 
-Шрифты: см. [`assets/fonts/OFL.txt`](assets/fonts/OFL.txt).
+MIT
