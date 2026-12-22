@@ -16,7 +16,7 @@ export const en = {
     privacy: {
       title: 'Privacy Policy | DRAKONSK',
       description:
-        'What data DRAKONSK processes and how it stays on your device.',
+        'What DRAKONSK keeps on your device, and why it is not shared with anyone.',
     },
   },
   landing: {
@@ -28,26 +28,19 @@ export const en = {
   privacy: {
     title: 'Privacy Policy',
     updated: 'Last updated: {{date}}',
+    identity: 'DRAKONSK game. Publisher: {{developer}}.',
     sections: [
-      {
-        title: 'Who we are',
-        paragraphs: [
-          'DRAKONSK is a simple mobile game about flying dragons in pixel worlds. It’s on iOS and Android.',
-          'Tap the screen — your dragon rises. Let go — it gently floats down. Collect points, unlock new dragons and worlds, and set your own high scores.',
-          'Made by {{developer}}.',
-        ],
-      },
       {
         title: 'On your device',
         paragraphs: [
           'Your phone keeps language, theme (day or night), progress, high scores, and the dragon you picked.',
-          'We don’t collect anything about you, and we don’t send it anywhere — it stays only on your device.',
+          'We don’t send this anywhere and we don’t share it with anyone else. It stays only on your device, for as long as the game is installed.',
         ],
       },
       {
         title: 'Deletion',
         paragraphs: [
-          'Want to erase the game’s data? Just delete the app, or clear its data in your phone settings.',
+          'To erase the data, delete the app or clear its data in your phone settings.',
         ],
       },
     ],

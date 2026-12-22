@@ -12,10 +12,10 @@ export const SITE = {
   contactEmail: 'r.sarviro@gmail.com',
 
   /** Имя издателя в Privacy */
-  developerName: 'Roman Sarviro',
+  developerName: 'Sarviro Roman',
 
   /** Дата обновления Privacy (YYYY-MM-DD) */
-  effectiveDate: '2026-12-18',
+  effectiveDate: '2026-12-22',
 
   /** Ссылки на сторы — пока заглушки, заменить на реальные URL */
   appStoreUrl: 'https://apps.apple.com/',

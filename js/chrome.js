@@ -142,6 +142,10 @@ export function fillDocSections(container, docKey) {
       date: SITE.effectiveDate,
     })
   }
+  const identity = document.querySelector('[data-doc-identity]')
+  if (identity) {
+    identity.textContent = interpolate(getDict()[docKey].identity || '')
+  }
 
   container.innerHTML = doc.sections
     .map((section) => {
