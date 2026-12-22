@@ -12,7 +12,7 @@ export const SITE = {
   contactEmail: 'r.sarviro@gmail.com',
 
   /** Имя издателя в Privacy */
-  developerName: 'Sarviro Roman',
+  developerName: 'Roman Sarviro',
 
   /** Дата обновления Privacy (YYYY-MM-DD) */
   effectiveDate: '2026-12-22',
