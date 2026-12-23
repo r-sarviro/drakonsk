@@ -1,24 +1,36 @@
 <!doctype html>
-<html lang="ru" data-theme="day">
+<html lang="en" data-theme="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>DRAKONSK — пиксельная аркада</title>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('drakonsk-theme')
+          if (theme !== 'night' && theme !== 'day') theme = 'night'
+          document.documentElement.setAttribute('data-theme', theme)
+          var locale = localStorage.getItem('drakonsk-locale')
+          if (locale !== 'ru' && locale !== 'en') locale = 'en'
+          document.documentElement.lang = locale
+        } catch (e) {}
+      })()
+    </script>
+    <title>DRAKONSK — pixel arcade</title>
     <meta
       name="description"
-      content="Полёты на драконах в пиксельных мирах. Ставь рекорды и открывай новые миры. iOS и Android."
+      content="Dragon flights in pixel worlds. Set high scores and unlock new worlds. iOS and Android."
     />
-    <meta name="theme-color" content="#85ced1" />
+    <meta name="theme-color" content="#382d69" />
     <link rel="canonical" href="https://r-sarviro.github.io/drakonsk/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DRAKONSK" />
-    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://r-sarviro.github.io/drakonsk/" />
-    <meta property="og:title" content="DRAKONSK — пиксельная аркада" />
+    <meta property="og:title" content="DRAKONSK — pixel arcade" />
     <meta
       property="og:description"
-      content="Полёты на драконах в пиксельных мирах. Ставь рекорды и открывай новые миры. iOS и Android."
+      content="Dragon flights in pixel worlds. Set high scores and unlock new worlds. iOS and Android."
     />
     <meta
       property="og:image"
@@ -29,10 +41,10 @@
     <meta property="og:image:alt" content="DRAKONSK" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="DRAKONSK — пиксельная аркада" />
+    <meta name="twitter:title" content="DRAKONSK — pixel arcade" />
     <meta
       name="twitter:description"
-      content="Полёты на драконах в пиксельных мирах. Ставь рекорды и открывай новые миры. iOS и Android."
+      content="Dragon flights in pixel worlds. Set high scores and unlock new worlds. iOS and Android."
     />
     <meta
       name="twitter:image"
@@ -41,6 +53,21 @@
 
     <link rel="icon" href="./assets/mascot/app-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./assets/mascot/app-icon.svg" />
+    <link
+      rel="preload"
+      href="./assets/fonts/Handjet-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/Rubik-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./css/fonts.css" />
     <link rel="stylesheet" href="./css/base.css" />
     <link rel="stylesheet" href="./css/components.css" />
     <link rel="stylesheet" href="./css/chrome.css" />
@@ -53,7 +80,7 @@
         "@type": "SoftwareApplication",
         "name": "DRAKONSK",
         "url": "https://r-sarviro.github.io/drakonsk/",
-        "description": "Полёты на драконах в пиксельных мирах. Ставь рекорды и открывай новые миры. iOS и Android.",
+        "description": "Dragon flights in pixel worlds. Set high scores and unlock new worlds. iOS and Android.",
         "applicationCategory": "GameApplication",
         "operatingSystem": "iOS, Android",
         "image": "https://r-sarviro.github.io/drakonsk/assets/og/og-cover.png",
@@ -88,12 +115,40 @@
             aria-hidden="true"
           ></canvas>
 
-          <div data-mount="header"></div>
+          <header class="px-hero__header">
+            <a class="px-brand" href="./" data-i18n="brand">DRAKONSK</a>
+            <nav class="px-hero__nav" data-i18n-attr="aria-label:chrome.navLabel" aria-label="Site sections">
+              <a href="./" data-nav="home" data-i18n="chrome.navHome" aria-current="page">Game</a>
+              <a href="./privacy/" data-nav="privacy" data-i18n="chrome.navPrivacy">Privacy</a>
+            </nav>
+            <button
+              type="button"
+              class="px-btn px-btn--ghost px-btn--sm px-locale-btn"
+              data-locale-toggle
+              data-i18n-attr="aria-label:chrome.locale"
+              aria-label="Language"
+            >
+              RU
+            </button>
+            <button
+              type="button"
+              class="px-btn px-btn--ghost px-btn--sm px-theme-btn px-btn--icon"
+              data-theme-toggle
+              data-i18n-attr="aria-label:chrome.theme"
+              aria-label="Theme"
+              aria-pressed="true"
+            >
+              <span data-theme-icon>
+                <svg class="px-icon px-theme-icon--moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="6" y="1" width="4" height="1" /><rect x="4" y="2" width="4" height="1" /><rect x="3" y="3" width="4" height="1" /><rect x="2" y="4" width="4" height="1" /><rect x="2" y="5" width="3" height="1" /><rect x="1" y="6" width="4" height="1" /><rect x="1" y="7" width="4" height="1" /><rect x="1" y="8" width="4" height="1" /><rect x="1" y="9" width="5" height="1" /><rect x="2" y="10" width="5" height="1" /><rect x="13" y="10" width="1" height="1" /><rect x="2" y="11" width="7" height="1" /><rect x="11" y="11" width="3" height="1" /><rect x="3" y="12" width="11" height="1" /><rect x="4" y="13" width="9" height="1" /><rect x="6" y="14" width="5" height="1" /></svg>
+                <svg class="px-icon px-theme-icon--sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="7" y="0" width="2" height="1" /><rect x="7" y="1" width="2" height="1" /><rect x="2" y="2" width="1" height="1" /><rect x="7" y="2" width="2" height="1" /><rect x="13" y="2" width="1" height="1" /><rect x="3" y="3" width="1" height="1" /><rect x="12" y="3" width="1" height="1" /><rect x="5" y="4" width="6" height="1" /><rect x="4" y="5" width="8" height="1" /><rect x="4" y="6" width="8" height="1" /><rect x="0" y="7" width="3" height="1" /><rect x="4" y="7" width="8" height="1" /><rect x="13" y="7" width="3" height="1" /><rect x="0" y="8" width="3" height="1" /><rect x="4" y="8" width="8" height="1" /><rect x="13" y="8" width="3" height="1" /><rect x="4" y="9" width="8" height="1" /><rect x="4" y="10" width="8" height="1" /><rect x="5" y="11" width="6" height="1" /><rect x="3" y="12" width="1" height="1" /><rect x="12" y="12" width="1" height="1" /><rect x="2" y="13" width="1" height="1" /><rect x="7" y="13" width="2" height="1" /><rect x="13" y="13" width="1" height="1" /><rect x="7" y="14" width="2" height="1" /><rect x="7" y="15" width="2" height="1" /></svg>
+              </span>
+            </button>
+          </header>
 
           <div class="px-hero__copy">
             <p class="px-hero__sign" data-i18n="brand">DRAKONSK</p>
-            <h1 class="px-hero__title" data-i18n="landing.heroTitle"></h1>
-            <p class="px-hero__lead" data-i18n="landing.heroLead"></p>
+            <h1 class="px-hero__title" data-i18n="landing.heroTitle">Dragon flights</h1>
+            <p class="px-hero__lead" data-i18n="landing.heroLead">Set high scores and unlock new worlds.</p>
             <div class="px-hero__actions">
               <a class="px-btn px-btn--store" data-store="app" href="#">
                 <svg
@@ -112,7 +167,7 @@
                     d="M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21"
                   />
                 </svg>
-                <span data-i18n="landing.ctaAppStore"></span>
+                <span data-i18n="landing.ctaAppStore">App Store</span>
               </a>
               <a class="px-btn px-btn--store" data-store="play" href="#">
                 <svg
@@ -130,7 +185,7 @@
                     d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"
                   />
                 </svg>
-                <span data-i18n="landing.ctaPlayStore"></span>
+                <span data-i18n="landing.ctaPlayStore">Google Play</span>
               </a>
             </div>
           </div>

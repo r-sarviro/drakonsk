@@ -1,30 +1,42 @@
 <!doctype html>
-<html lang="ru" data-theme="day">
+<html lang="en" data-theme="night">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Политика конфиденциальности | DRAKONSK</title>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('drakonsk-theme')
+          if (theme !== 'night' && theme !== 'day') theme = 'night'
+          document.documentElement.setAttribute('data-theme', theme)
+          var locale = localStorage.getItem('drakonsk-locale')
+          if (locale !== 'ru' && locale !== 'en') locale = 'en'
+          document.documentElement.lang = locale
+        } catch (e) {}
+      })()
+    </script>
+    <title>Privacy Policy | DRAKONSK</title>
     <meta
       name="description"
-      content="Какие данные хранит DRAKONSK на устройстве и почему они никуда не передаются."
+      content="What DRAKONSK keeps on your device, and why it is not shared with anyone."
     />
-    <meta name="theme-color" content="#85ced1" />
+    <meta name="theme-color" content="#382d69" />
     <link rel="canonical" href="https://r-sarviro.github.io/drakonsk/privacy/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DRAKONSK" />
-    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale" content="en_US" />
     <meta
       property="og:url"
       content="https://r-sarviro.github.io/drakonsk/privacy/"
     />
     <meta
       property="og:title"
-      content="Политика конфиденциальности | DRAKONSK"
+      content="Privacy Policy | DRAKONSK"
     />
     <meta
       property="og:description"
-      content="Какие данные хранит DRAKONSK на устройстве и почему они никуда не передаются."
+      content="What DRAKONSK keeps on your device, and why it is not shared with anyone."
     />
     <meta
       property="og:image"
@@ -37,11 +49,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Политика конфиденциальности | DRAKONSK"
+      content="Privacy Policy | DRAKONSK"
     />
     <meta
       name="twitter:description"
-      content="Какие данные хранит DRAKONSK на устройстве и почему они никуда не передаются."
+      content="What DRAKONSK keeps on your device, and why it is not shared with anyone."
     />
     <meta
       name="twitter:image"
@@ -50,6 +62,21 @@
 
     <link rel="icon" href="../assets/mascot/app-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../assets/mascot/app-icon.svg" />
+    <link
+      rel="preload"
+      href="../assets/fonts/Handjet-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="../assets/fonts/Rubik-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../css/fonts.css" />
     <link rel="stylesheet" href="../css/base.css" />
     <link rel="stylesheet" href="../css/components.css" />
     <link rel="stylesheet" href="../css/chrome.css" />
@@ -62,22 +89,60 @@
     data-desc-key="seo.privacy.description"
   >
     <div class="px-page">
-      <div data-mount="header"></div>
+      <header class="px-top">
+        <a class="px-brand" href="../" data-i18n="brand">DRAKONSK</a>
+        <nav class="px-top__nav" data-i18n-attr="aria-label:chrome.navLabel" aria-label="Site sections">
+          <a href="../" data-nav="home" data-i18n="chrome.navHome">Game</a>
+          <a href="../privacy/" data-nav="privacy" data-i18n="chrome.navPrivacy" aria-current="page">Privacy</a>
+        </nav>
+        <button
+          type="button"
+          class="px-btn px-btn--ghost px-btn--sm px-locale-btn"
+          data-locale-toggle
+          data-i18n-attr="aria-label:chrome.locale"
+          aria-label="Language"
+        >
+          RU
+        </button>
+        <button
+          type="button"
+          class="px-btn px-btn--ghost px-btn--sm px-theme-btn px-btn--icon"
+          data-theme-toggle
+          data-i18n-attr="aria-label:chrome.theme"
+          aria-label="Theme"
+          aria-pressed="true"
+        >
+          <span data-theme-icon>
+            <svg class="px-icon px-theme-icon--moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="6" y="1" width="4" height="1" /><rect x="4" y="2" width="4" height="1" /><rect x="3" y="3" width="4" height="1" /><rect x="2" y="4" width="4" height="1" /><rect x="2" y="5" width="3" height="1" /><rect x="1" y="6" width="4" height="1" /><rect x="1" y="7" width="4" height="1" /><rect x="1" y="8" width="4" height="1" /><rect x="1" y="9" width="5" height="1" /><rect x="2" y="10" width="5" height="1" /><rect x="13" y="10" width="1" height="1" /><rect x="2" y="11" width="7" height="1" /><rect x="11" y="11" width="3" height="1" /><rect x="3" y="12" width="11" height="1" /><rect x="4" y="13" width="9" height="1" /><rect x="6" y="14" width="5" height="1" /></svg>
+            <svg class="px-icon px-theme-icon--sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="7" y="0" width="2" height="1" /><rect x="7" y="1" width="2" height="1" /><rect x="2" y="2" width="1" height="1" /><rect x="7" y="2" width="2" height="1" /><rect x="13" y="2" width="1" height="1" /><rect x="3" y="3" width="1" height="1" /><rect x="12" y="3" width="1" height="1" /><rect x="5" y="4" width="6" height="1" /><rect x="4" y="5" width="8" height="1" /><rect x="4" y="6" width="8" height="1" /><rect x="0" y="7" width="3" height="1" /><rect x="4" y="7" width="8" height="1" /><rect x="13" y="7" width="3" height="1" /><rect x="0" y="8" width="3" height="1" /><rect x="4" y="8" width="8" height="1" /><rect x="13" y="8" width="3" height="1" /><rect x="4" y="9" width="8" height="1" /><rect x="4" y="10" width="8" height="1" /><rect x="5" y="11" width="6" height="1" /><rect x="3" y="12" width="1" height="1" /><rect x="12" y="12" width="1" height="1" /><rect x="2" y="13" width="1" height="1" /><rect x="7" y="13" width="2" height="1" /><rect x="13" y="13" width="1" height="1" /><rect x="7" y="14" width="2" height="1" /><rect x="7" y="15" width="2" height="1" /></svg>
+          </span>
+        </button>
+      </header>
       <main class="px-doc-main">
         <section class="px-section">
           <div class="px-wrap">
             <article class="px-doc">
-              <h1 class="px-h2 px-doc__title" data-i18n="privacy.title"></h1>
-              <p class="px-doc__meta" data-doc-updated></p>
-              <p class="px-doc__meta" data-doc-identity></p>
+              <h1 class="px-h2 px-doc__title" data-i18n="privacy.title">Privacy Policy</h1>
+              <p class="px-doc__meta" data-doc-updated>Last updated: 2026-12-22</p>
+              <p class="px-doc__meta" data-doc-identity>DRAKONSK game. Publisher: Roman Sarviro.</p>
 
-              <div data-mount="sections"></div>
+              <div data-mount="sections">
+                <section class="px-doc__block">
+                  <h2 class="px-h3 px-doc__block-title">On your device</h2>
+                  <p class="px-doc__text">Your phone keeps language, theme (day or night), progress, high scores, and the dragon you picked.</p>
+                  <p class="px-doc__text">We don’t send this anywhere and we don’t share it with anyone else. It stays only on your device, for as long as the game is installed.</p>
+                </section>
+                <section class="px-doc__block">
+                  <h2 class="px-h3 px-doc__block-title">Deletion</h2>
+                  <p class="px-doc__text">To erase the data, delete the app or clear its data in your phone settings.</p>
+                </section>
+              </div>
 
               <section class="px-doc__block">
-                <h2 class="px-h3 px-doc__block-title" data-i18n="privacy.contactTitle"></h2>
+                <h2 class="px-h3 px-doc__block-title" data-i18n="privacy.contactTitle">Contact</h2>
                 <p class="px-doc__text">
-                  <span data-i18n="privacy.contactBody"></span>
-                  <a class="px-link" data-config="contactEmail" href="mailto:"></a>
+                  <span data-i18n="privacy.contactBody">If something’s unclear or you have a question, write to:</span>
+                  <a class="px-link" data-config="contactEmail" href="mailto:r.sarviro@gmail.com">r.sarviro@gmail.com</a>
                 </p>
               </section>
             </article>

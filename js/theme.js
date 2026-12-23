@@ -3,11 +3,11 @@ const STORAGE_KEY = 'drakonsk-theme'
 export function getTheme() {
   const saved = localStorage.getItem(STORAGE_KEY)
   if (saved === 'day' || saved === 'night') return saved
-  return 'day'
+  return 'night'
 }
 
 export function setTheme(theme) {
-  const next = theme === 'night' ? 'night' : 'day'
+  const next = theme === 'day' ? 'day' : 'night'
   document.documentElement.setAttribute('data-theme', next)
   localStorage.setItem(STORAGE_KEY, next)
   return next

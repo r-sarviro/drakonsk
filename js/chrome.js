@@ -179,8 +179,11 @@ export function bootChrome({ isRoot = false, inHero = false } = {}) {
   initTheme()
   initI18n()
 
-  const headerMount = document.querySelector('[data-mount="header"]')
-  if (headerMount) renderHeader(headerMount, { isRoot, inHero })
+  const existingHeader = document.querySelector('.px-hero__header, .px-top')
+  if (!existingHeader) {
+    const headerMount = document.querySelector('[data-mount="header"]')
+    if (headerMount) renderHeader(headerMount, { isRoot, inHero })
+  }
 
   wireControls(document)
   markCurrentNav(document)

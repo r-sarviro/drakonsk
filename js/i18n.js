@@ -12,8 +12,7 @@ export const locales = [
 function detectLocale() {
   const saved = localStorage.getItem(STORAGE_KEY)
   if (saved === 'ru' || saved === 'en') return saved
-  const lang = (navigator.language || 'ru').toLowerCase()
-  return lang.startsWith('en') ? 'en' : 'ru'
+  return 'en'
 }
 
 let current = detectLocale()

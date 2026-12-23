@@ -76,6 +76,18 @@
   display: block;
 }
 
+.px-theme-btn [data-theme-icon] .px-theme-icon--sun {
+  display: none;
+}
+
+html[data-theme='night'] .px-theme-btn [data-theme-icon] .px-theme-icon--moon {
+  display: none;
+}
+
+html[data-theme='night'] .px-theme-btn [data-theme-icon] .px-theme-icon--sun {
+  display: block;
+}
+
 /* <768: nav on second row. */
 @media (min-width: 768px) {
   .px-top {
